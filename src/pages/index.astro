@@ -1,18 +1,62 @@
 ---
-import Header from "../components/layout/Header.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Card from '../components/Card.astro';
+import Hero from '../components/Hero.astro';
 
+const projets = [
+  { zone: 'tiffany', nom: 'Tiffany’s Art', texte: 'Site vitrine photographe' },
+  { zone: 'omg', nom: 'OneMoreGame', texte: 'Suivi de sorties de jeux' },
+  { zone: 'beat', nom: 'Next Beat', texte: 'Découverte d’artistes' },
+  { zone: 'labo', nom: 'Le Labo', texte: 'Jeu du Président et roue' },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<Header/>
-	</body>
-</html>
+<BaseLayout titre="Dev web en Haute-Vienne">
+  <div class="bento">
+    <div class="hero"><Hero /></div>
+
+    <div class="devis" id="estimation">
+      <Card>
+        <h2>Estimer un projet</h2>
+        <p>Devis express en 3 clics</p>
+      </Card>
+    </div>
+
+    {projets.map((projet) => (
+      <div class={projet.zone}>
+        <Card>
+          <h2>{projet.nom}</h2>
+          <p>{projet.texte}</p>
+        </Card>
+      </div>
+    ))}
+
+    <div class="cv">
+      <Card>
+        <h2>Recruteur ? CV et GitHub</h2>
+      </Card>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .bento { flex: 1; display: grid; gap: var(--gouttiere); }
+
+  @media (min-width: 1024px) {
+    .bento {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 1.1fr 1fr auto;
+      grid-template-areas:
+        "hero    hero devis devis"
+        "tiffany omg  beat  labo"
+        "tiffany omg  cv    cv";
+    }
+    .hero { grid-area: hero; }
+    .devis { grid-area: devis; }
+    .tiffany { grid-area: tiffany; }
+    .omg { grid-area: omg; }
+    .beat { grid-area: beat; }
+    .labo { grid-area: labo; }
+    .cv { grid-area: cv; }
+  }
+</style>

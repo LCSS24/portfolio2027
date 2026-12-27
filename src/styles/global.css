@@ -1,0 +1,65 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gouttiere);
+  padding: var(--marge-page);
+  background: var(--halos), var(--fond);
+  color: var(--texte);
+  font: var(--graisse-texte) 1rem / var(--interligne-texte) var(--police-texte);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2 {
+  font-family: var(--police-titre);
+  font-weight: var(--graisse-titre);
+  letter-spacing: var(--approche-titre);
+}
+h1 {
+  font-size: var(--taille-hero);
+  line-height: var(--interligne-hero);
+}
+h2 {
+  font-size: var(--taille-titre-carte);
+  line-height: var(--interligne-titre);
+}
+
+a {
+  color: inherit;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--rayon-pilule);
+  background: var(--action);
+  color: var(--action-texte);
+  font-size: var(--taille-bouton);
+  font-weight: var(--graisse-ui);
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
