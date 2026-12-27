@@ -1,0 +1,113 @@
+/* Design tokens : Portfolio bento pastel
+   Emplacement conseillé : src/styles/tokens.css */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces et textes */
+  --fond: #efe3ef;
+  --carte: rgba(255, 255, 255, 0.52);
+  --carte-bordure: #ffffff;
+  --texte: #2e2440;
+  --texte-doux: #544a68;
+  --focus: #4b2d96;
+
+  /* Halos du fond : background: var(--halos), var(--fond); */
+  --halos:
+    radial-gradient(circle at 0 0, #fce0d2, transparent 50%),
+    radial-gradient(circle at 100% 0, #e2d4f8, transparent 55%),
+    radial-gradient(circle at 100% 100%, #cdebf3, transparent 50%),
+    radial-gradient(circle at 10% 90%, #f6d8e8, transparent 55%);
+
+  /* Actions */
+  --lilas: #c3b5f5;
+  --rose: #f3bcd6;
+  --peche: #fbcbaa;
+  --action: linear-gradient(100deg, var(--lilas), var(--rose), var(--peche));
+  --action-texte: #2e2440;
+  --point-actif: #a893e8;
+  --point-inactif: #c9c0d8;
+
+  /* Badges de statut (identiques dans les deux thèmes) */
+  --dispo-fond: #cdeedc;
+  --dispo-texte: #14603f;
+  --client-fond: #fbdccb;
+  --client-texte: #7e3514;
+  --mvp-fond: #e3d9fb;
+  --mvp-texte: #4b2d96;
+  --prototype-fond: #d5e9f5;
+  --prototype-texte: #16506b;
+
+  /* Polices */
+  --police-titre:
+    "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --police-texte: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  /* Tailles */
+  --taille-hero: clamp(2.25rem, 1rem + 2.5vw, 3.25rem);
+  --taille-titre-carte: clamp(1.25rem, 1rem + 0.35vw, 1.5rem);
+  --taille-accroche: 1rem;
+  --taille-bouton: 0.9375rem;
+  --taille-badge: 0.8125rem;
+
+  /* Graisses, interlignes, approche */
+  --graisse-texte: 400;
+  --graisse-ui: 500;
+  --graisse-sous-titre: 600;
+  --graisse-titre: 700;
+  --interligne-hero: 1.1;
+  --interligne-titre: 1.2;
+  --interligne-texte: 1.5;
+  --approche-titre: -0.025em;
+
+  /* Espacements */
+  --marge-page: clamp(1.5rem, 2.2vw, 2rem);
+  --gouttiere: clamp(1rem, 1.4vw, 1.375rem);
+  --padding-carte: 1.5rem;
+  --hauteur-navbar: 3.75rem;
+
+  /* Rayons */
+  --rayon-carte: 1.375rem; /* 22px */
+  --rayon-tuile: 1rem; /* 16px */
+  --rayon-visuel: 0.75rem; /* 12px */
+  --rayon-pilule: 9999px;
+
+  /* Verre et ombre */
+  --flou: blur(20px);
+  --ombre-carte: 0 10px 30px -10px rgba(80, 50, 120, 0.25);
+  --ombre-survol: 0 10px 20px rgba(138, 111, 192, 0.33);
+
+  /* Icônes */
+  --icone-texte: 1rem;
+  --icone-bouton: 1.25rem;
+  --icone-nav: 1.5rem;
+  --icone-tuile: 2.625rem;
+
+  /* Mouvement */
+  --duree: 250ms;
+  --courbe: ease;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --fond: #1e1930;
+  --carte: rgba(50, 40, 76, 0.62);
+  --carte-bordure: rgba(255, 255, 255, 0.12);
+  --texte: #f3eef8;
+  --texte-doux: #c8bfd8;
+  --focus: #c3b5f5;
+
+  --halos:
+    radial-gradient(circle at 0 0, #4a2b45, transparent 50%),
+    radial-gradient(circle at 100% 0, #3b2c6b, transparent 55%),
+    radial-gradient(circle at 100% 100%, #1d3e56, transparent 50%);
+
+  --ombre-carte: 0 12px 36px -8px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree: 0ms;
+  }
+}
