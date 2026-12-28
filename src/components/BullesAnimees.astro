@@ -10,7 +10,6 @@
     position: absolute;
     z-index: 0;
     inset: 0;
-    overflow: hidden;
     pointer-events: none;
   }
 
@@ -18,18 +17,17 @@
     position: absolute;
     top: 130%;
     display: block;
-    border-radius: 47% 53% 60% 40% / 42% 45% 55% 58%;
-    background: radial-gradient(
-      circle at 34% 28%,
-      rgba(255, 255, 255, 0.92),
-      var(--rose) 38%,
-      var(--lilas) 100%
-    );
-    box-shadow: 0 0.75rem 2rem rgba(116, 91, 166, 0.14);
+    border-radius: 50% 50% 46% 54% / 58% 58% 42% 42%;
+    background:
+      radial-gradient(ellipse at 32% 24%, rgba(255, 255, 255, 0.96) 0 4%, rgba(255, 255, 255, 0.38) 10%, transparent 27%),
+      radial-gradient(ellipse at 66% 78%, rgba(116, 91, 166, 0.28), transparent 48%),
+      radial-gradient(ellipse at 38% 32%, #fff5fb 0, var(--rose) 34%, var(--lilas) 78%, #a88bd0 100%);
+    box-shadow: inset -0.8rem -1.2rem 2rem rgba(116, 91, 166, 0.18), inset 0.35rem 0.4rem 1rem rgba(255, 255, 255, 0.35), 0 0.75rem 2rem rgba(116, 91, 166, 0.14);
+    filter: blur(0.35px);
     opacity: 0;
     animation:
       remonter var(--duree-bulle) ease-in-out var(--retard-bulle) infinite,
-      onduler 7s ease-in-out infinite alternate;
+      onduler var(--duree-onde, 6s) ease-in-out var(--retard-bulle) infinite alternate;
   }
 
   .bulle--grande {
@@ -38,6 +36,7 @@
     right: 3%;
     width: clamp(7rem, 20vw, 11rem);
     aspect-ratio: 1;
+    --duree-onde: 8s;
   }
 
   .bulle--moyenne {
@@ -46,6 +45,8 @@
     right: 30%;
     width: clamp(5rem, 14vw, 8rem);
     aspect-ratio: 1;
+    --duree-onde: 6s;
+    --retard-onde: -2s;
     background: radial-gradient(
       circle at 35% 28%,
       rgba(255, 255, 255, 0.9),
@@ -60,6 +61,7 @@
     right: 23%;
     width: clamp(2.75rem, 7vw, 4rem);
     aspect-ratio: 1;
+    --duree-onde: 5s;
   }
 
   .bulle--rose {
@@ -68,6 +70,7 @@
     right: -3%;
     width: clamp(5.5rem, 16vw, 9rem);
     aspect-ratio: 1.1;
+    --duree-onde: 9s;
     background: radial-gradient(
       circle at 35% 28%,
       rgba(255, 255, 255, 0.88),
@@ -79,14 +82,14 @@
   @keyframes remonter {
     0% {
       top: 130%;
-      transform: translateX(0) scale(0.78);
+      transform: translateX(0) scale(0.72, 0.88) rotate(-8deg);
       opacity: 0;
     }
     12% {
       opacity: 0.82;
     }
     50% {
-      transform: translateX(1.25rem) scale(1);
+      transform: translateX(1.4rem) scale(0.92, 1.12) rotate(4deg);
       opacity: 0.82;
     }
     88% {
@@ -94,17 +97,21 @@
     }
     100% {
       top: -60%;
-      transform: translateX(-0.75rem) scale(0.9);
+      transform: translateX(-0.75rem) scale(1.08, 0.9) rotate(-5deg);
       opacity: 0;
     }
   }
 
   @keyframes onduler {
     from {
-      border-radius: 47% 53% 60% 40% / 42% 45% 55% 58%;
+      border-radius: 50% 50% 46% 54% / 58% 58% 42% 42%;
+      background-position: 0 0, 0 0, 0 0;
+      filter: blur(0.35px) hue-rotate(-8deg);
     }
     to {
-      border-radius: 58% 42% 43% 57% / 55% 60% 40% 45%;
+      border-radius: 38% 62% 56% 44% / 42% 45% 55% 58%;
+      background-position: 4% 5%, -4% -3%, 2% 4%;
+      filter: blur(0.7px) hue-rotate(8deg);
     }
   }
 

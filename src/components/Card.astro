@@ -4,12 +4,58 @@
 
 <style>
   .carte {
+    position: relative;
+    isolation: isolate;
     height: 100%;
+    overflow: hidden;
     padding: var(--padding-carte);
     background: var(--carte);
     border: 1px solid var(--carte-bordure);
     border-radius: var(--rayon-carte);
     box-shadow: var(--ombre-carte);
     backdrop-filter: var(--flou);
+    transition: box-shadow 0.25s ease;
+  }
+
+  .carte::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    box-sizing: border-box;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle, 0deg), var(--rose), var(--lilas), #fff, var(--rose));
+    opacity: 0;
+    pointer-events: none;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity 0.2s ease;
+  }
+
+  .carte:hover::before,
+  .carte:focus-within::before {
+    opacity: 1;
+    animation: tour 3s linear infinite;
+  }
+
+  .carte:hover {
+    box-shadow: var(--ombre-carte), 0 0 1.5rem rgba(193, 148, 237, 0.16);
+  }
+
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes tour {
+    to { --angle: 360deg; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carte:hover::before,
+    .carte:focus-within::before { animation: none; }
   }
 </style>
